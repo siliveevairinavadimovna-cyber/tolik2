@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://cdn.jsdelivr.net/npm/@iframe-resizer/child@5.5.9"></script>
+    <title>Плашка Анатолия Шустова — Мастер-класс 2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: transparent;
+            padding: 10px 0;
+        }
+
+        .expert-typing-block-8 {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .expert-photo-wrap-8 {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #f1f5f9;
+            border: 2px solid #f39237; /* Оранжевый акцент */
+        }
+
+        .expert-photo-wrap-8 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .expert-text-wrap-8 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e293b;
+            font-weight: 400;
+            min-height: 120px; 
+            flex-grow: 1;
+        }
+
+        .typing-cursor-8 {
+            color: #f39237;
+            font-weight: 700;
+            animation: blink-8 0.7s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink-8 {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 640px) {
+            .expert-typing-block-8 {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 16px;
+                padding: 20px;
+            }
+            
+            .expert-text-wrap-8 {
+                min-height: 260px; /* Высота под мобилки, чтобы текст не прыгал */
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="expert-typing-block-8">
+    <div class="expert-photo-wrap-8">
+        <img src="anatoly.jpg" alt="Анатолий Шустов">
+    </div>
+    <div class="expert-text-wrap-8">
+        <span id="typing-field-8"></span><span class="typing-cursor-8">|</span>
+    </div>
+</div>
+
+<script>
+    const textToType8 = "Второй мастер-класс подготовил я — Анатолий Шустов. Я покажу современные варианты самоспасателей и продемонстрирую, как их правильно надевать. Пожалуйста, выполняйте все действия прямо во время просмотра вместе со мной. Только так вы до автоматизма отработаете моторику и действительно научитесь применять средства защиты на практике. Начнем!";
+    
+    let charIndex8 = 0;
+    const typingSpeed8 = 15; 
+    const readPause8 = 9000; 
+    
+    const textField8 = document.getElementById('typing-field-8');
+
+    function startTyping8() {
+        if (charIndex8 < textToType8.length) {
+            textField8.textContent += textToType8.charAt(charIndex8);
+            charIndex8++;
+            setTimeout(startTyping8, typingSpeed8);
+        } else {
+            setTimeout(() => {
+                textField8.textContent = '';
+                charIndex8 = 0;
+                startTyping8();
+            }, readPause8);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', startTyping8);
+</script>
+
+</body>
+</html>
